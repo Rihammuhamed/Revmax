@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REVMAX — Revenue Management Sri Lanka</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=Outfit:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --gold-dim: rgba(201,168,76,0.15);
+    --dark: #0A0A08;
+    --dark-2: #111110;
+    --dark-3: #1A1A17;
+    --dark-4: #222220;
+    --cream: #F5F0E8;
+    --cream-dim: rgba(245,240,232,0.6);
+    --text: #D8D2C4;
+    --text-dim: rgba(216,210,196,0.5);
+    --accent: #8B6914;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 60px;
+    background: linear-gradient(to bottom, rgba(10,10,8,0.95), transparent);
+    backdrop-filter: blur(4px);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 6px;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  .nav-logo span { color: var(--cream); }
+
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--dark);
+    background: var(--gold);
+    padding: 10px 24px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s;
+    text-decoration: none;
+  }
+  .nav-cta:hover { background: var(--gold-light); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 70% 50%, rgba(201,168,76,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 60% at 10% 80%, rgba(139,105,20,0.08) 0%, transparent 50%);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-left {
+    padding: 160px 60px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+    display: block;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(64px, 7vw, 100px);
+    font-weight: 300;
+    line-height: 0.95;
+    color: var(--cream);
+    margin-bottom: 8px;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(18px, 2vw, 26px);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--text-dim);
+    margin-bottom: 48px;
+    letter-spacing: 1px;
+  }
+
+  .hero-desc {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--text-dim);
+    max-width: 440px;
+    margin-bottom: 56px;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .btn-primary {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--dark);
+    background: var(--gold);
+    padding: 16px 40px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  .btn-secondary {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: transparent;
+    padding: 16px 40px;
+    border: 1px solid rgba(201,168,76,0.3);
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-secondary:hover { border-color: var(--gold); background: var(--gold-dim); }
+
+  .hero-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 160px 60px 80px 40px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-top: 60px;
+  }
+
+  .stat-card {
+    background: var(--dark-3);
+    border: 1px solid rgba(201,168,76,0.08);
+    padding: 40px 32px;
+    position: relative;
+    overflow: hidden;
+    animation: fadeUp 0.8s ease forwards;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  .stat-card:nth-child(1) { animation-delay: 0.2s; }
+  .stat-card:nth-child(2) { animation-delay: 0.35s; }
+  .stat-card:nth-child(3) { animation-delay: 0.5s; }
+  .stat-card:nth-child(4) { animation-delay: 0.65s; }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 2px;
+    height: 0;
+    background: var(--gold);
+    transition: height 0.6s ease;
+  }
+  .stat-card:hover::before { height: 100%; }
+
+  .stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat-number sup {
+    font-size: 24px;
+    vertical-align: super;
+  }
+
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+
+  .hero-ticker {
+    position: absolute;
+    bottom: 40px;
+    left: 0; right: 0;
+    overflow: hidden;
+    border-top: 1px solid rgba(201,168,76,0.1);
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+    padding: 14px 0;
+  }
+  .ticker-inner {
+    display: flex;
+    gap: 0;
+    animation: ticker 30s linear infinite;
+    white-space: nowrap;
+  }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .ticker-item {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    padding: 0 40px;
+  }
+  .ticker-dot {
+    color: var(--gold);
+    padding: 0 8px;
+  }
+
+  /* ── SECTION BASE ── */
+  section { padding: 120px 60px; }
+
+  .section-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .section-tag::after {
+    content: '';
+    flex: 1;
+    max-width: 60px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.4;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1.1;
+    margin-bottom: 24px;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  /* ── WHY OUTSOURCE ── */
+  .why-section {
+    background: var(--dark-2);
+    position: relative;
+  }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 80px;
+    align-items: start;
+    margin-top: 60px;
+  }
+
+  .why-intro {
+    font-size: 17px;
+    line-height: 1.9;
+    color: var(--text-dim);
+  }
+
+  .why-points {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .why-point {
+    padding: 32px 0;
+    border-bottom: 1px solid rgba(201,168,76,0.08);
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 24px;
+    align-items: start;
+    transition: all 0.3s;
+    cursor: default;
+  }
+  .why-point:first-child { border-top: 1px solid rgba(201,168,76,0.08); }
+  .why-point:hover { padding-left: 12px; }
+
+  .why-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--gold);
+    padding-top: 4px;
+  }
+
+  .why-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 8px;
+  }
+
+  .why-text {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-dim);
+  }
+
+  /* ── SERVICES ── */
+  .services-section { background: var(--dark); }
+
+  .services-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 60px;
+    align-items: end;
+  }
+
+  .services-desc {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--text-dim);
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .service-card {
+    background: var(--dark-3);
+    padding: 48px 36px;
+    border: 1px solid rgba(201,168,76,0.06);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    cursor: default;
+  }
+
+  .service-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(201,168,76,0.04) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .service-card:hover { border-color: rgba(201,168,76,0.25); transform: translateY(-4px); }
+  .service-card:hover::after { opacity: 1; }
+
+  .service-icon {
+    font-size: 28px;
+    margin-bottom: 28px;
+    display: block;
+  }
+
+  .service-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+
+  .service-text {
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--text-dim);
+    margin-bottom: 24px;
+  }
+
+  .service-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(201,168,76,0.25);
+    padding: 4px 10px;
+  }
+
+  /* ── WHO WE SERVE ── */
+  .clients-section {
+    background: var(--dark-2);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .clients-bg {
+    position: absolute;
+    right: -200px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.04) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .clients-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 60px;
+  }
+
+  .client-card {
+    padding: 56px 40px;
+    background: var(--dark-3);
+    border: 1px solid rgba(201,168,76,0.06);
+    text-align: center;
+    transition: all 0.3s;
+    position: relative;
+  }
+  .client-card:hover { border-color: rgba(201,168,76,0.2); }
+
+  .client-icon {
+    font-size: 40px;
+    margin-bottom: 24px;
+    display: block;
+  }
+
+  .client-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--cream);
+    margin-bottom: 16px;
+  }
+
+  .client-desc {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--text-dim);
+  }
+
+  /* ── EXPERTISE ── */
+  .expertise-section { background: var(--dark); }
+
+  .expertise-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    margin-top: 60px;
+    align-items: start;
+  }
+
+  .expertise-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .expertise-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 24px;
+    background: var(--dark-3);
+    border-left: 2px solid transparent;
+    transition: all 0.3s;
+    cursor: default;
+  }
+  .expertise-item:hover { border-left-color: var(--gold); background: var(--dark-4); }
+
+  .expertise-check {
+    color: var(--gold);
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .expertise-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    color: var(--cream);
+  }
+
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .tool-card {
+    background: var(--dark-3);
+    padding: 24px;
+    border: 1px solid rgba(201,168,76,0.06);
+    text-align: center;
+    transition: all 0.3s;
+  }
+  .tool-card:hover { border-color: rgba(201,168,76,0.2); }
+
+  .tool-name {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+
+  .tool-cat {
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+
+  /* ── AI SECTION ── */
+  .ai-section {
+    background: var(--dark-2);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ai-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 100%, rgba(201,168,76,0.05) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .ai-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .ai-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-top: 20px;
+  }
+
+  .ai-feat {
+    background: var(--dark-3);
+    padding: 32px 28px;
+    border: 1px solid rgba(201,168,76,0.08);
+    transition: all 0.3s;
+  }
+  .ai-feat:hover { border-color: rgba(201,168,76,0.25); }
+
+  .ai-feat-icon { font-size: 22px; margin-bottom: 16px; display: block; }
+  .ai-feat-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    color: var(--cream);
+    margin-bottom: 8px;
+  }
+  .ai-feat-text { font-size: 12px; line-height: 1.6; color: var(--text-dim); }
+
+  .ai-visual {
+    position: relative;
+    background: var(--dark-3);
+    border: 1px solid rgba(201,168,76,0.12);
+    padding: 40px;
+    border-radius: 2px;
+  }
+
+  .dashboard-mock {
+    background: var(--dark-4);
+    border: 1px solid rgba(201,168,76,0.08);
+    padding: 24px;
+    border-radius: 2px;
+  }
+
+  .dash-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .dash-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .dash-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    background: rgba(201,168,76,0.15);
+    color: var(--gold);
+    padding: 4px 10px;
+    border-radius: 2px;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+
+  .dash-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .dash-metric {
+    background: var(--dark);
+    padding: 16px;
+    border: 1px solid rgba(201,168,76,0.06);
+  }
+
+  .dm-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    color: var(--gold);
+  }
+
+  .dm-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-top: 4px;
+  }
+
+  .dash-bar-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: var(--text-dim);
+    margin-bottom: 12px;
+  }
+
+  .dash-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    height: 60px;
+  }
+
+  .dash-bar {
+    flex: 1;
+    background: rgba(201,168,76,0.15);
+    border-radius: 1px;
+    position: relative;
+    transition: all 0.3s;
+    cursor: default;
+  }
+  .dash-bar:hover { background: rgba(201,168,76,0.3); }
+  .dash-bar.high { background: rgba(201,168,76,0.4); }
+
+  /* ── CONTACT ── */
+  .contact-section {
+    background: var(--dark);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 50% 100%, rgba(201,168,76,0.06) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .contact-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .contact-inner .section-title {
+    font-size: clamp(42px, 5vw, 72px);
+    margin-bottom: 24px;
+  }
+
+  .contact-desc {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--text-dim);
+    margin-bottom: 56px;
+  }
+
+  .contact-info {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    margin-top: 60px;
+    padding-top: 60px;
+    border-top: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .contact-item { text-align: center; }
+
+  .contact-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 8px;
+  }
+
+  .contact-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    color: var(--gold);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark-2);
+    padding: 40px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(201,168,76,0.08);
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 6px;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .footer-copy {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--text-dim);
+  }
+
+  .footer-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--text-dim);
+  }
+
+  /* ── DIVIDER ── */
+  .gold-line {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0.3;
+    margin: 0 60px;
+  }
+
+  /* ── ANIMATIONS ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    section { padding: 80px 24px; }
+    .why-grid, .services-grid, .clients-grid, .expertise-layout, .ai-inner { grid-template-columns: 1fr; gap: 40px; }
+    .tools-grid { grid-template-columns: repeat(2, 1fr); }
+    .ai-features { grid-template-columns: 1fr; }
+    .contact-info { flex-direction: column; gap: 32px; }
+    footer { flex-direction: column; gap: 16px; text-align: center; }
+    .gold-line { margin: 0 24px; }
+    .services-header { grid-template-columns: 1fr; gap: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Rev<span>max</span></div>
+  <ul class="nav-links">
+    <li><a href="#why">Why Outsource</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#clients">Clients</a></li>
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#ai">AI Tech</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get in Touch</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-left">
+    <div class="hero-eyebrow">Revenue Management · Sri Lanka</div>
+    <h1 class="hero-title">
+      Maximize<br>
+      <em>Every</em><br>
+      Room Night
+    </h1>
+    <p class="hero-subtitle">Outsourced Revenue Intelligence for Sri Lanka's Hospitality</p>
+    <p class="hero-desc">
+      Revmax delivers institutional-grade revenue management to hotels, boutique properties, and luxury villas — combining 12+ years of local and international expertise with AI-powered analytics to consistently outperform market benchmarks.
+    </p>
+    <div class="hero-actions">
+      <a href="#services" class="btn-primary">Our Services</a>
+      <a href="#contact" class="btn-secondary">Free Audit</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-number">12<sup>+</sup></div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">3<sup>×</sup></div>
+        <div class="stat-label">Markets Operated</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">∞</div>
+        <div class="stat-label">No Fixed Overheads</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">AI</div>
+        <div class="stat-label">Powered Dashboards</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-ticker">
+    <div class="ticker-inner">
+      <span class="ticker-item">Dynamic Pricing</span><span class="ticker-dot">◆</span>
+      <span class="ticker-item">Yield Management</span><span class="ticker-dot">◆</span>
+      <span class="ticker-item">OTA Strategy</span><span class="ticker-dot">◆</span>
+      <span class="ticker-item">Budget & Forecasting</span><span class="ticker-dot">◆</span>
+      <span class="ticker-item">Competitive Intelligence</span><span class="ticker-dot">◆</span>
+      <span class="ticker-item">Property Positioning</span><span class="ticker-dot">◆</span>
+      <span class="ticker-item">AI Analytics</span><span class="ticker-dot">◆</span>
+      <span class="ticker-item">RevPAR Optimization</span><span class="ticker-dot">◆</span>
+      <!-- duplicate for seamless loop -->
+      <span class="ticker-item">Dynamic Pricing</span><span class="ticker-dot">◆</span>
+      <span class="ticker-item">Yield Management</span><span class="ticker-dot">◆</span>
+      <span class="ticker-item">OTA Strategy</span><span class="ticker-dot">◆</span>
+      <span class="ticker-item">Budget & Forecasting</span><span class="ticker-dot">◆</span>
+      <span class="ticker-item">Competitive Intelligence</span><span class="ticker-dot">◆</span>
+      <span class="ticker-item">Property Positioning</span><span class="ticker-dot">◆</span>
+      <span class="ticker-item">AI Analytics</span><span class="ticker-dot">◆</span>
+      <span class="ticker-item">RevPAR Optimization</span><span class="ticker-dot">◆</span>
+    </div>
+  </div>
+</section>
+
+<div class="gold-line"></div>
+
+<!-- WHY OUTSOURCE -->
+<section class="why-section reveal" id="why">
+  <div class="section-tag">The Case for Outsourcing</div>
+  <h2 class="section-title">Why Hotels <em>Outsource</em><br>Revenue Management</h2>
+  <div class="why-grid">
+    <p class="why-intro">
+      Most properties in Sri Lanka manage revenue reactively — adjusting rates based on gut feel rather than data. A dedicated revenue partner changes that equation entirely, delivering the expertise of a senior revenue director at a fraction of the cost, with zero recruitment risk.
+    </p>
+    <div class="why-points">
+      <div class="why-point">
+        <span class="why-num">01</span>
+        <div>
+          <div class="why-title">Eliminate the Cost of a Full-Time RM</div>
+          <p class="why-text">No salary, benefits, or training costs. Access senior revenue expertise at a fixed monthly investment — immediately profitable from day one.</p>
+        </div>
+      </div>
+      <div class="why-point">
+        <span class="why-num">02</span>
+        <div>
+          <div class="why-title">Institutional Expertise, Local Knowledge</div>
+          <p class="why-text">12+ years across UAE, Sri Lanka, and global platforms. We know how international OTAs behave in local markets — and how to beat them at their own game.</p>
+        </div>
+      </div>
+      <div class="why-point">
+        <span class="why-num">03</span>
+        <div>
+          <div class="why-title">Real-Time Pricing Intelligence</div>
+          <p class="why-text">Rates optimized daily against competitor sets and market demand signals — not quarterly. Every night your property is priced to capture maximum yield.</p>
+        </div>
+      </div>
+      <div class="why-point">
+        <span class="why-num">04</span>
+        <div>
+          <div class="why-title">Scalable, Zero-Overhead Model</div>
+          <p class="why-text">Whether you operate a 10-room villa or a 120-key hotel, our structure scales with you — no infrastructure, no hiring delays, no blind spots.</p>
+        </div>
+      </div>
+      <div class="why-point">
+        <span class="why-num">05</span>
+        <div>
+          <div class="why-title">AI-Powered Reporting at CEO Level</div>
+          <p class="why-text">Custom dashboards and weekly reports that translate revenue data into clear business decisions — built for owners and GMs, not spreadsheet analysts.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-line"></div>
+
+<!-- SERVICES -->
+<section class="services-section reveal" id="services">
+  <div class="services-header">
+    <div>
+      <div class="section-tag">What We Deliver</div>
+      <h2 class="section-title">Core <em>Services</em></h2>
+    </div>
+    <p class="services-desc">From foundational rate strategy to advanced distribution management and AI-driven forecasting — every engagement is tailored to your property's competitive position and commercial goals.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="service-icon">◈</span>
+      <div class="service-title">Yielding & Dynamic Pricing</div>
+      <p class="service-text">Daily rate optimization across all channels based on demand patterns, competitive set movements, and market segmentation. Built to maximize RevPAR at every occupancy level.</p>
+      <div class="service-tags">
+        <span class="tag">Daily Pricing</span>
+        <span class="tag">Segmentation</span>
+        <span class="tag">RevPAR</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">◉</span>
+      <div class="service-title">Budget & Forecasting</div>
+      <p class="service-text">Annual revenue budgets with rolling monthly forecasts. Variance analysis, KPI dashboards, and executive-ready reporting that keeps stakeholders fully informed.</p>
+      <div class="service-tags">
+        <span class="tag">Annual Budget</span>
+        <span class="tag">Forecasting</span>
+        <span class="tag">KPI Reports</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">⬡</span>
+      <div class="service-title">Property Positioning</div>
+      <p class="service-text">Strategic review of how your property is perceived across OTAs and direct channels. Competitive repositioning, rate parity management, and market tier analysis.</p>
+      <div class="service-tags">
+        <span class="tag">OTA Strategy</span>
+        <span class="tag">Rate Parity</span>
+        <span class="tag">Positioning</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">▣</span>
+      <div class="service-title">Distribution Channel Management</div>
+      <p class="service-text">Full management of Booking.com, Expedia, Airbnb, and direct booking channels. Rate loading, promotion setup, content optimization, and RFP management.</p>
+      <div class="service-tags">
+        <span class="tag">OTA Management</span>
+        <span class="tag">Rate Loading</span>
+        <span class="tag">RFPs</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">◎</span>
+      <div class="service-title">Revenue Strategy & Consulting</div>
+      <p class="service-text">Pre-opening strategy, product pricing architecture, package development, and specialty rate structures. Designed to align commercial objectives with market reality.</p>
+      <div class="service-tags">
+        <span class="tag">Pre-Opening</span>
+        <span class="tag">Packages</span>
+        <span class="tag">Strategy</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">◑</span>
+      <div class="service-title">Team Training & SOP Development</div>
+      <p class="service-text">Revenue management training for reservations and front office teams. Standard operating procedure development and system onboarding for PMS and channel managers.</p>
+      <div class="service-tags">
+        <span class="tag">Training</span>
+        <span class="tag">SOPs</span>
+        <span class="tag">PMS Setup</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-line"></div>
+
+<!-- CLIENTS -->
+<section class="clients-section reveal" id="clients">
+  <div class="clients-bg"></div>
+  <div class="section-tag">Who We Serve</div>
+  <h2 class="section-title">Built for Sri Lanka's<br><em>Diverse</em> Hospitality</h2>
+  <div class="clients-grid">
+    <div class="client-card">
+      <span class="client-icon">🏨</span>
+      <div class="client-name">Full-Service Hotels</div>
+      <p class="client-desc">City hotels and resort properties seeking structured revenue management, multi-segment pricing strategy, and group booking discipline to maximize total revenue across all revenue centres.</p>
+    </div>
+    <div class="client-card">
+      <span class="client-icon">🏡</span>
+      <div class="client-name">Boutique Hotels</div>
+      <p class="client-desc">Characterful, independent properties where competitive positioning and storytelling on OTAs matters as much as the rate itself. We help boutiques command premium pricing through sharp market placement.</p>
+    </div>
+    <div class="client-card">
+      <span class="client-icon">🌿</span>
+      <div class="client-name">Luxury Villas</div>
+      <p class="client-desc">Private villas and exclusive retreat properties requiring sophisticated minimum-stay strategies, seasonal yield management, and premium OTA visibility to attract high-value international guests.</p>
+    </div>
+  </div>
+</section>
+
+<div class="gold-line"></div>
+
+<!-- EXPERTISE -->
+<section class="expertise-section reveal" id="expertise">
+  <div class="section-tag">Depth of Knowledge</div>
+  <h2 class="section-title">Areas of <em>Specialisation</em></h2>
+  <div class="expertise-layout">
+    <div class="expertise-list">
+      <div class="expertise-item"><span class="expertise-check">◆</span><span class="expertise-name">Strategic Planning & Business Evaluation</span></div>
+      <div class="expertise-item"><span class="expertise-check">◆</span><span class="expertise-name">Inventory Control & Management Reports</span></div>
+      <div class="expertise-item"><span class="expertise-check">◆</span><span class="expertise-name">Revenue Maximisation & Pricing Strategy</span></div>
+      <div class="expertise-item"><span class="expertise-check">◆</span><span class="expertise-name">Yielding, Budget & Forecasting</span></div>
+      <div class="expertise-item"><span class="expertise-check">◆</span><span class="expertise-name">Pre-Opening Revenue Setup</span></div>
+      <div class="expertise-item"><span class="expertise-check">◆</span><span class="expertise-name">Competitive Intelligence & Rate Analysis</span></div>
+      <div class="expertise-item"><span class="expertise-check">◆</span><span class="expertise-name">Group Displacement & Booking Evaluation</span></div>
+      <div class="expertise-item"><span class="expertise-check">◆</span><span class="expertise-name">Multi-Property Cluster Management</span></div>
+    </div>
+    <div>
+      <div class="section-tag" style="margin-bottom: 24px;">Technology Stack</div>
+      <div class="tools-grid">
+        <div class="tool-card"><div class="tool-name">Opera PMS</div><div class="tool-cat">Property Mgmt</div></div>
+        <div class="tool-card"><div class="tool-name">Hostaway</div><div class="tool-cat">Vacation Rentals</div></div>
+        <div class="tool-card"><div class="tool-name">Ezee</div><div class="tool-cat">PMS / Channel</div></div>
+        <div class="tool-card"><div class="tool-name">RateGain</div><div class="tool-cat">Rate Intelligence</div></div>
+        <div class="tool-card"><div class="tool-name">HubSpot</div><div class="tool-cat">CRM</div></div>
+        <div class="tool-card"><div class="tool-name">IDS</div><div class="tool-cat">PMS</div></div>
+        <div class="tool-card"><div class="tool-name">Google Analytics</div><div class="tool-cat">Web Performance</div></div>
+        <div class="tool-card"><div class="tool-name">Asana</div><div class="tool-cat">Project Mgmt</div></div>
+        <div class="tool-card"><div class="tool-name">MailChimp</div><div class="tool-cat">CRM / Email</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-line"></div>
+
+<!-- AI SECTION -->
+<section class="ai-section reveal" id="ai">
+  <div class="ai-bg"></div>
+  <div class="ai-inner">
+    <div>
+      <div class="section-tag">Technology Edge</div>
+      <h2 class="section-title">AI-Powered <em>Intelligence</em></h2>
+      <p style="font-size:15px; line-height:1.9; color:var(--text-dim); margin-bottom:40px;">
+        Revmax integrates AI technology into every layer of revenue management — from automated competitor rate scraping to predictive demand modelling and natural-language dashboard reporting that any GM can read at a glance.
+      </p>
+      <div class="ai-features">
+        <div class="ai-feat">
+          <span class="ai-feat-icon">⚡</span>
+          <div class="ai-feat-title">Live Rate Dashboards</div>
+          <p class="ai-feat-text">Real-time competitive rate tracking with automated alerts and pricing recommendations.</p>
+        </div>
+        <div class="ai-feat">
+          <span class="ai-feat-icon">📈</span>
+          <div class="ai-feat-title">Demand Forecasting</div>
+          <p class="ai-feat-text">AI-generated demand curves that anticipate market trends before they hit occupancy.</p>
+        </div>
+        <div class="ai-feat">
+          <span class="ai-feat-icon">🎯</span>
+          <div class="ai-feat-title">Automated Reporting</div>
+          <p class="ai-feat-text">Weekly AI-written revenue summaries for owners — no spreadsheet required.</p>
+        </div>
+        <div class="ai-feat">
+          <span class="ai-feat-icon">🔄</span>
+          <div class="ai-feat-title">Strategy Simulation</div>
+          <p class="ai-feat-text">Model the revenue impact of pricing decisions before applying them live.</p>
+        </div>
+      </div>
+    </div>
+    <div class="ai-visual">
+      <div class="dashboard-mock">
+        <div class="dash-header">
+          <div class="dash-title">Revmax Revenue Dashboard</div>
+          <div class="dash-badge">● Live</div>
+        </div>
+        <div class="dash-metrics">
+          <div class="dash-metric">
+            <div class="dm-val">87%</div>
+            <div class="dm-label">Occupancy</div>
+          </div>
+          <div class="dash-metric">
+            <div class="dm-val">$142</div>
+            <div class="dm-label">ADR</div>
+          </div>
+          <div class="dash-metric">
+            <div class="dm-val">$123</div>
+            <div class="dm-label">RevPAR</div>
+          </div>
+        </div>
+        <div class="dash-bar-label">7-Day Revenue Index vs Comp Set</div>
+        <div class="dash-bars">
+          <div class="dash-bar" style="height:45%"></div>
+          <div class="dash-bar" style="height:60%"></div>
+          <div class="dash-bar" style="height:55%"></div>
+          <div class="dash-bar high" style="height:80%"></div>
+          <div class="dash-bar high" style="height:90%"></div>
+          <div class="dash-bar" style="height:70%"></div>
+          <div class="dash-bar high" style="height:85%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-line"></div>
+
+<!-- CONTACT -->
+<section class="contact-section reveal" id="contact">
+  <div class="contact-bg"></div>
+  <div class="contact-inner">
+    <div class="section-tag" style="justify-content:center;">Start the Conversation</div>
+    <h2 class="section-title">Ready to Unlock Your<br>Property's <em>True Revenue</em>?</h2>
+    <p class="contact-desc">
+      We begin every engagement with a complimentary revenue audit — a no-obligation assessment of your current pricing position, channel mix, and RevPAR performance relative to your competitive set.
+    </p>
+    <a href="mailto:info@revmax.lk" class="btn-primary" style="font-size:12px; padding:18px 56px;">Request Free Revenue Audit</a>
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="contact-label">Email</div>
+        <div class="contact-val">info@revmax.lk</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">WhatsApp</div>
+        <div class="contact-val">+94 769 417 055</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">Based In</div>
+        <div class="contact-val">Sri Lanka</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">Experience</div>
+        <div class="contact-val">Local & Overseas</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Revmax</div>
+  <div class="footer-tagline">Revenue Intelligence for Sri Lanka's Hospitality</div>
+  <div class="footer-copy">© 2024 Revmax · Sri Lanka</div>
+</footer>
+
+<script>
+  // Intersection Observer for reveal animations
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Nav background on scroll
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) {
+      nav.style.background = 'rgba(10,10,8,0.97)';
+    } else {
+      nav.style.background = 'linear-gradient(to bottom, rgba(10,10,8,0.95), transparent)';
+    }
+  });
+
+  // Animate bar heights on load
+  const bars = document.querySelectorAll('.dash-bar');
+  setTimeout(() => {
+    bars.forEach(b => { b.style.transition = 'height 1s ease'; });
+  }, 800);
+</script>
+</body>
+</html>
